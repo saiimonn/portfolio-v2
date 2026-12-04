@@ -21,6 +21,19 @@ export const projects = [
 
   {
     number: "02",
+    name: "Chronos",
+    slug: "chronos",
+    role: "Thesis, team",
+    year: "2026",
+    img: ["/images/projects/chronos/history.png"],
+    shortDesc: "Our thesis: DCISM's class schedules, generated conflict-free from eight years of past timetables.",
+    longDesc: "The automated class scheduler for USC's DCISM department, running at chronos.dcism.org. Association rule mining (Apriori) learns which faculty usually teach which subjects, on which days, at which times, and in which rooms from 2018 to 2026 schedule records. A genetic algorithm then builds the next term's timetable, ranking every candidate by completeness first, hard conflicts second, and historical fit last, so a familiar pattern can never excuse a double-booked room.",
+    stack: ["ReactJS", "FastAPI", "PostgreSQL", "DEAP", "Mlxtend"],
+    siteLink: "https://chronos.dcism.org",
+  },
+
+  {
+    number: "03",
     name: "Nook",
     slug: "nook",
     role: "Mobile + web, team",
@@ -33,7 +46,7 @@ export const projects = [
   },
 
   {
-    number: "03",
+    number: "04",
     name: "Val Residences",
     slug: "val-residences",
     role: "Full-stack, team",
