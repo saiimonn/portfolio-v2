@@ -25,6 +25,22 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
 
+  chronos: {
+    period: "Aug 2026 to now",
+    problem: [
+      "DCISM builds its class schedules by hand, from spreadsheets and from what the scheduling officer remembers: which professor always takes Tuesday and Thursday mornings, which room is kept free for thesis defenses. None of it is written down, and a missed detail means a double-booked room or teacher.",
+      "Chronos is our thesis. It mines the department's past schedules for those unwritten habits and uses them to guide a genetic algorithm that builds the next term's timetable, without ever letting a habit override a real conflict.",
+    ],
+    features: [
+      "Rule mining over 2018 to 2026 schedule records, finding teacher-subject, teacher-day, teacher-time, and teacher-room patterns. Each mined rule set is versioned, and an admin reviews and activates it before the scheduler can use it.",
+      "A genetic algorithm that ranks schedules by completeness first, hard conflicts second, and historical fit last, then repairs broken assignments in a fixed order.",
+      "A master schedule grid, faculty roster, rooms, buildings, and subjects for setting up each term, plus a committee timetable view.",
+      "Export to CSV and XLSX stays blocked while any hard conflict is unresolved.",
+      "Finalized terms are archived as read-only history, which becomes input for the next round of mining.",
+      "Runs on the department's own server with no cloud services, deployed from main after CI passes.",
+    ],
+  },
+
   nook: {
     period: "Feb 2026 to now",
     release: "1.1.3",
