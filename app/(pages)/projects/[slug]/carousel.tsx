@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 export default function Carousel({ images, name }: { images: string[]; name: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   const go = (i: number) => {
     const el = track.current;
@@ -14,13 +15,30 @@ export default function Carousel({ images, name }: { images: string[]; name: str
     el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
   };
 
+  // auto-advance; stops while hovered/touched and for reduced-motion users
+  useEffect(() => {
+    if (paused || images.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => go(current + 1), 4000);
+    return () => clearInterval(id);
+  });
+
   const onScroll = () => {
     const el = track.current;
     if (el) setCurrent(Math.round(el.scrollLeft / el.clientWidth));
   };
 
   return (
-    <section aria-roledescription="carousel" aria-label={`${name} screenshots`} className="mt-16 max-w-4xl">
+    <section
+      aria-roledescription="carousel"
+      aria-label={`${name} screenshots`}
+      className="mt-16 mx-auto max-w-4xl"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div
         ref={track}
         onScroll={onScroll}
@@ -47,27 +65,9 @@ export default function Carousel({ images, name }: { images: string[]; name: str
       </div>
 
       {images.length > 1 && (
-        <div className="mt-4 flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-foreground/75">
-          <button
-            type="button"
-            onClick={() => go(current - 1)}
-            aria-label="Previous screenshot"
-            className="py-2 px-1 hover:text-foreground transition-colors"
-          >
-            ← Prev
-          </button>
-          <span aria-live="polite">
-            {current + 1} / {images.length}
-          </span>
-          <button
-            type="button"
-            onClick={() => go(current + 1)}
-            aria-label="Next screenshot"
-            className="py-2 px-1 hover:text-foreground transition-colors"
-          >
-            Next →
-          </button>
-        </div>
+        <p className="mt-4 text-center text-xs uppercase tracking-[0.2em] text-foreground/75">
+          {current + 1} / {images.length}
+        </p>
       )}
     </section>
   );
