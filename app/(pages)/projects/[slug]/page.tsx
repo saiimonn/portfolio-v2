@@ -118,22 +118,22 @@ export default async function CaseStudyPage({ params }: Props) {
         <Carousel images={project.img} name={project.name} />
 
         <div className="mt-20 md:mt-28 flex flex-col gap-16 md:gap-20">
-          <section className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+          <section className="grid gap-6 lg:grid-cols-[1fr_minmax(0,42rem)] lg:gap-8">
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tighter lg:sticky lg:top-24 lg:self-start">
               The problem
             </h2>
-            <div className="lg:col-span-2 max-w-2xl flex flex-col gap-5 text-base md:text-lg leading-relaxed">
+            <div className="min-w-0 max-w-2xl flex flex-col gap-5 text-base md:text-lg leading-relaxed">
               {study.problem.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
               ))}
             </div>
           </section>
 
-          <section className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+          <section className="grid gap-6 lg:grid-cols-[1fr_minmax(0,42rem)] lg:gap-8">
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tighter lg:sticky lg:top-24 lg:self-start">
               Main features
             </h2>
-            <ul className="lg:col-span-2 max-w-2xl text-base md:text-lg leading-relaxed">
+            <ul className="min-w-0 max-w-2xl text-base md:text-lg leading-relaxed">
               {study.features.map((f) => (
                 <li key={f.slice(0, 40)} className="border-t border-foreground/20 py-4">
                   {f}
