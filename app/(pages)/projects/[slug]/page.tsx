@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/projects/${project.slug}`,
       title: `${title} | Simon Gabriel Gementiza`,
       description: project.shortDesc,
-      images: project.img[0],
+      images: project.img[0].src,
     },
   };
 }
@@ -57,7 +57,7 @@ export default async function CaseStudyPage({ params }: Props) {
     headline: `${project.name} case study`,
     description: project.shortDesc,
     url: `${SITE_URL}/projects/${project.slug}`,
-    image: `${SITE_URL}${project.img[0]}`,
+    image: `${SITE_URL}${project.img[0].src}`,
     author: { "@id": PERSON_ID },
     about: {
       "@type": "CreativeWork",
@@ -75,31 +75,31 @@ export default async function CaseStudyPage({ params }: Props) {
       />
       <SiteHeader />
 
-      <main className="px-6 sm:px-8 md:px-12 pt-16 md:pt-24 pb-24 md:pb-32">
+      <main className="px-6 sm:px-8 md:px-12 pt-9 md:pt-14 pb-24 md:pb-32">
         <Link
           href="/projects"
-          className="relative inline-block py-3 -my-3 text-xs uppercase tracking-[0.2em] text-foreground/75 hover:text-foreground transition-colors"
+          className="relative inline-block py-3.5 -my-3.5 text-xs uppercase tracking-[0.2em] text-foreground/75 hover:text-foreground transition-colors"
         >
           ← All projects
         </Link>
 
-        <h1 className="mt-6 text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-semibold tracking-tighter leading-[0.9]">
+        <h1 className="mt-5 text-[clamp(2.75rem,14vw,3.75rem)] sm:text-7xl md:text-8xl xl:text-9xl font-semibold tracking-tighter leading-[0.9]">
           {project.name}<span className="text-background">.</span>
         </h1>
-        <p className="mt-6 max-w-3xl text-lg md:text-2xl leading-relaxed">
+        <p className="mt-4 max-w-3xl text-lg md:text-2xl leading-relaxed">
           {project.shortDesc}
         </p>
 
-        <dl className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-foreground/20">
+        <dl className="mt-7 grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 border-t border-foreground/20">
           {[
             { label: "Role", value: project.role },
             { label: "When", value: study.period },
             ...(study.release ? [{ label: "Release", value: study.release }] : []),
             { label: "Stack", value: project.stack.join(", ") },
           ].map((f) => (
-            <div key={f.label} className="border-b border-foreground/20 py-4">
+            <div key={f.label} className={`min-w-0 border-b border-foreground/20 py-3 ${f.label === "Stack" && !study.release ? "col-span-2" : ""}`}>
               <dt className="text-[11px] uppercase tracking-[0.2em] text-foreground/75">{f.label}</dt>
-              <dd className="mt-1.5 text-base">{f.value}</dd>
+              <dd className="mt-1 text-sm sm:text-base">{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -109,7 +109,7 @@ export default async function CaseStudyPage({ params }: Props) {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-block rounded-full py-3 px-6 font-medium bg-foreground text-background hover:bg-background hover:text-foreground transition-colors"
+            className="mt-6 inline-block rounded-full py-3 px-6 font-medium bg-foreground text-background hover:bg-background hover:text-foreground transition-colors"
           >
             {project.siteLink ? "Visit the site ↗" : "View the repository ↗"}
           </Link>
@@ -117,7 +117,14 @@ export default async function CaseStudyPage({ params }: Props) {
 
         <Carousel images={project.img} name={project.name} />
 
-        <div className="mt-20 md:mt-28 flex flex-col gap-16 md:gap-20">
+        <div className="mt-12 md:mt-20 flex flex-col gap-12 md:gap-16">
+          <section className="grid gap-6 lg:grid-cols-[1fr_minmax(0,42rem)] lg:gap-8">
+            <h2 className="text-3xl md:text-5xl font-semibold tracking-tighter lg:sticky lg:top-24 lg:self-start">
+              My contribution
+            </h2>
+            <p className="max-w-2xl text-base md:text-lg leading-relaxed">{study.contribution}</p>
+          </section>
+
           <section className="grid gap-6 lg:grid-cols-[1fr_minmax(0,42rem)] lg:gap-8">
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tighter lg:sticky lg:top-24 lg:self-start">
               The problem
@@ -131,7 +138,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <section className="grid gap-6 lg:grid-cols-[1fr_minmax(0,42rem)] lg:gap-8">
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tighter lg:sticky lg:top-24 lg:self-start">
-              Main features
+              How it works
             </h2>
             <ul className="min-w-0 max-w-2xl text-base md:text-lg leading-relaxed">
               {study.features.map((f) => (
@@ -149,7 +156,7 @@ export default async function CaseStudyPage({ params }: Props) {
             className="mt-24 md:mt-32 block border-t border-foreground/20 pt-8 group"
           >
             <span className="text-[11px] uppercase tracking-[0.2em] text-foreground/75">Next case study</span>
-            <span className="mt-2 flex text-5xl md:text-8xl font-semibold tracking-tighter items-center gap-4 motion-safe:transition-transform duration-500 group-hover:translate-x-3 group-focus-visible:translate-x-3">
+            <span className="mt-2 flex text-[clamp(1.75rem,9vw,3rem)] md:text-7xl xl:text-8xl font-semibold tracking-tighter items-center gap-4 motion-safe:transition-transform duration-500 group-hover:translate-x-3 group-focus-visible:translate-x-3">
               {next.name} <span aria-hidden="true">→</span>
             </span>
           </Link>

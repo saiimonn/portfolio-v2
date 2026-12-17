@@ -13,13 +13,13 @@ const SiteFooter = () => (
     <p className="hidden lg:block text-center">
       Cebu, PH <LocalTime />
     </p>
-    <ul className="lg:col-span-2 flex flex-wrap sm:justify-end gap-5">
+    <ul className="lg:col-span-2 flex flex-wrap sm:justify-end gap-x-4 gap-y-6">
       {links.map((l) => (
         <li key={l.name}>
           <a
             href={l.url}
             {...(l.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-            className="relative inline-block py-2 -my-2 text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
+            className="relative inline-flex min-h-11 items-center -my-3 text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
           >
             {l.name}
           </a>

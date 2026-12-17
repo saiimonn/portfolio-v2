@@ -19,9 +19,15 @@ body {
   color: var(--textWhite);
 }
 
-/* dim sibling rows while one is hovered */
-.project-list:has(.project-row:hover) .project-row:not(:hover) {
-  opacity: 0.55;
+a:focus-visible, button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .project-list:has(.project-row:hover) .project-row:not(:hover) {
+    opacity: 0.8;
+  }
 }
 
 /* Opening sequence, ~1s, CSS only. Stagger order comes from --i set inline. */

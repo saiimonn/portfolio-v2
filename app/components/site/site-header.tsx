@@ -19,8 +19,8 @@ const SiteHeader = () => {
   const path = usePathname();
 
   return (
-    <header className="grid grid-cols-[auto_1fr] lg:grid-cols-4 items-center gap-x-6 px-6 sm:px-8 md:px-12 pt-6 md:pt-8 text-[11px] sm:text-xs uppercase tracking-[0.2em]">
-      <Link href="/" className="relative py-2 -my-2 normal-case tracking-tight text-base font-semibold">
+    <header className="grid grid-cols-[auto_1fr] lg:grid-cols-4 items-center gap-x-2 sm:gap-x-6 px-4 min-[375px]:px-6 sm:px-8 md:px-12 pt-6 md:pt-8 text-[11px] sm:text-xs uppercase tracking-[0.06em] min-[375px]:tracking-[0.12em] sm:tracking-[0.2em]">
+      <Link href="/" className="relative inline-flex items-center min-h-11 -my-2.5 normal-case tracking-tight text-base font-semibold">
         Saiimonn<span className="text-background">.</span>
         <span className="sr-only"> — home</span>
       </Link>
@@ -35,7 +35,7 @@ const SiteHeader = () => {
         Available for work
       </span>
       <nav aria-label="Main">
-        <ul className="flex justify-end gap-4 sm:gap-5">
+        <ul className="flex justify-end gap-1 min-[360px]:gap-2 min-[390px]:gap-3 sm:gap-5">
           {nav.map((l) => {
             const active = isActive(path, l.href);
             return (
@@ -43,10 +43,10 @@ const SiteHeader = () => {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative inline-block py-2 -my-2 underline underline-offset-4 transition-colors ${
+                  className={`relative inline-flex min-h-11 min-w-11 items-center justify-center -my-3 underline underline-offset-4 transition-colors ${
                     active
                       ? "text-foreground decoration-foreground"
-                      : "text-foreground/75 decoration-transparent hover:text-foreground hover:decoration-foreground/50"
+                      : "text-foreground/90 decoration-transparent hover:text-foreground hover:decoration-foreground/50"
                   }`}
                 >
                   {l.name}

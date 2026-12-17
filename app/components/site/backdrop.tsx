@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const RAMP = " .,:;!+x*%#@";
@@ -39,6 +40,8 @@ function phase(x: number, y: number, time: number) {
 }
 
 export default function Backdrop() {
+  const path = usePathname();
+  const intensity = path === "/" ? 1 : path === "/projects" ? 0.7 : path === "/about" ? 0.25 : 0.15;
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -109,7 +112,7 @@ export default function Backdrop() {
             const density = ink[j * cols + i];
             const index = Math.round(density * (RAMP.length - 1));
             if (!index) continue;
-            ctx.globalAlpha = (0.42 + 0.58 * density) * headerFade;
+            ctx.globalAlpha = intensity * (0.42 + 0.58 * density) * headerFade;
             ctx.fillText(RAMP[index], (i + 0.5) * dx, y);
           }
         }
@@ -125,7 +128,7 @@ export default function Backdrop() {
       reduced.removeEventListener("change", resize);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [intensity]);
 
   return (
     <div className="fixed inset-0 -z-10 pointer-events-none bg-[#a3140a]" aria-hidden="true">

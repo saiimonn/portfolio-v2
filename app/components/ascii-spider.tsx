@@ -121,25 +121,29 @@ const AsciiSpider = ({ cols, rows }: { cols: number; rows: number }) => {
     const ro = new ResizeObserver(fit);
     ro.observe(pre.parentElement!);
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      pre.textContent = render(points(), cols, rows, 0.5);
-      return () => ro.disconnect();
-    }
-
-    // Only animate while on screen; the point cloud is built on the first visible frame
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
     let raf = 0;
     const loop = (t: number) => {
       pre.textContent = render(points(), cols, rows, t / 1400);
       raf = requestAnimationFrame(loop);
     };
-    const io = new IntersectionObserver(([entry]) => {
+    const update = () => {
       cancelAnimationFrame(raf);
-      if (entry.isIntersecting) raf = requestAnimationFrame(loop);
+      if (!visible) return;
+      if (reduced.matches) pre.textContent = render(points(), cols, rows, 0.5);
+      else raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
     });
     io.observe(pre);
+    reduced.addEventListener("change", update);
 
     return () => {
       cancelAnimationFrame(raf);
+      reduced.removeEventListener("change", update);
       io.disconnect();
       ro.disconnect();
     };
