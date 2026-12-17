@@ -23,8 +23,8 @@ const ProjectIndex = ({ top, bottom, pitch = false }: Props) => {
   const [active, setActive] = useState<number | null>(null);
 
   return (
-    <div className="flex-1 min-h-0 grid lg:grid-cols-2 gap-10 px-6 sm:px-8 md:px-12 py-8 lg:py-6">
-      <div className="flex flex-col justify-center-safe gap-8 [@media(max-height:820px)]:gap-5 min-h-0">
+    <div className="flex-1 grid lg:grid-cols-2 gap-10 px-6 sm:px-8 md:px-12 py-6 lg:py-[clamp(1rem,calc(4svh-1rem),2rem)]">
+      <div className="flex flex-col justify-center-safe gap-6 lg:gap-[clamp(0.75rem,calc(6svh-2.375rem),2rem)]">
         {top}
         <section aria-labelledby="work-heading">
           <div className="flex items-baseline justify-between mb-2">
@@ -42,25 +42,25 @@ const ProjectIndex = ({ top, bottom, pitch = false }: Props) => {
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive(null)}
                   style={{ "--i": i } as CSSProperties}
-                  className="intro-row group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 py-3 [@media(max-height:820px)]:py-2"
+                  className="intro-row group grid grid-cols-[1.5rem_1fr_auto] sm:grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 py-3 lg:py-[clamp(0.25rem,calc(3svh-1.25rem),0.875rem)]"
                 >
                   <span className="text-xs text-foreground/75 tabular-nums">{p.number}</span>
                   <span className="min-w-0">
-                    <span className="flex items-center gap-3 text-3xl sm:text-4xl xl:text-5xl font-medium tracking-tighter leading-tight motion-safe:transition-transform duration-500 ease-out group-hover:translate-x-3 group-focus-visible:translate-x-3">
+                    <span className="flex items-center gap-3 text-[clamp(1.4rem,7.7vw,1.875rem)] sm:text-4xl lg:text-[clamp(2rem,calc(8svh-1.75rem),min(3rem,3.4vw))] font-medium tracking-tighter leading-tight motion-safe:transition-transform duration-500 ease-out group-hover:translate-x-3 group-focus-visible:translate-x-3">
                       {p.name}
                       <span
                         aria-hidden="true"
-                        className="text-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+                        className="hidden sm:inline text-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
                       >
                         ↗
                       </span>
                     </span>
                     {pitch && (
-                      <span className="block text-sm sm:text-base text-foreground/90 mt-1 [@media(min-width:1024px)_and_(max-height:820px)]:hidden">
+                      <span className="block text-sm sm:text-base text-foreground/90 mt-1">
                         {p.shortDesc}
                       </span>
                     )}
-                    <span className="hidden sm:block text-sm text-foreground/75 truncate">
+                    <span className="hidden sm:block text-sm text-foreground/90 truncate">
                       {p.role} · {p.stack.join(", ")}
                     </span>
                   </span>
@@ -89,7 +89,7 @@ const ProjectIndex = ({ top, bottom, pitch = false }: Props) => {
               }`}
             >
               <Image
-                src={p.img[0]}
+                src={p.img[0].src}
                 alt=""
                 fill
                 sizes="50vw"

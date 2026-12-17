@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import AsciiSpider from "../ascii-spider";
 import ProjectIndex, { label } from "../project-index";
 import SiteHeader from "../site/site-header";
 import { experience } from "@/app/data/experience";
@@ -9,21 +10,32 @@ import { EMAIL, SOCIALS } from "@/app/data/site";
 const NAME = "Saiimonn";
 const links = [...SOCIALS.slice(0, 2), { name: "Email", url: `mailto:${EMAIL}` }];
 
-// One screen on desktop: header, project index + preview stage, giant name along the bottom
+// Desktop composition: header, project index + preview stage, giant name along the bottom
 const LandingPage = ({ contributions }: { contributions?: ReactNode }) => {
   const job = experience.find((e) => e.current && e.org !== "University of San Carlos");
 
   return (
-    <div className="relative w-full min-h-svh lg:h-svh overflow-hidden flex flex-col text-foreground">
+    <div className="relative w-full min-h-svh overflow-x-clip flex flex-col text-foreground">
       <div className="intro-fade">
         <SiteHeader />
       </div>
 
       <ProjectIndex
+        top={
+          <div className="intro-fade flex items-center justify-between gap-2">
+            <p className="text-[clamp(1.25rem,6vw,1.75rem)] leading-tight font-medium tracking-tight lg:text-xl">
+              Full-stack developer{" "}
+              <span className="block text-base font-normal text-foreground/90 lg:inline lg:text-xl">based in Cebu, Philippines.</span>
+            </p>
+            <div className="flex size-[clamp(6rem,30vw,9rem)] shrink-0 items-center justify-center lg:hidden [&_pre]:text-foreground">
+              <AsciiSpider cols={36} rows={22} />
+            </div>
+          </div>
+        }
         bottom={
           <>
-          {contributions && <div className="[@media(max-height:760px)]:hidden">{contributions}</div>}
-          <div className="flex flex-wrap items-end justify-between gap-6 text-sm">
+          {contributions && <div className="[@media(max-height:740px)]:hidden lg:[@media(max-height:820px)]:max-w-sm">{contributions}</div>}
+          <div className="flex flex-wrap items-end justify-between gap-5 lg:gap-3 text-sm lg:max-[1350px]:text-[13px]">
             {job && (
               <p>
                 <span className={`${label} block mb-1`}>Now</span>
@@ -36,7 +48,7 @@ const LandingPage = ({ contributions }: { contributions?: ReactNode }) => {
                   <a
                     href={l.url}
                     {...(l.url.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                    className="relative inline-block py-2 -my-2 underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
+                    className="relative inline-flex min-h-11 items-center -my-3 underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
                   >
                     {l.name} ↗
                   </a>
@@ -49,10 +61,10 @@ const LandingPage = ({ contributions }: { contributions?: ReactNode }) => {
       />
 
       {/* signature */}
-      <div className="overflow-hidden px-4 md:px-8">
+      <div className="overflow-hidden px-3 min-[360px]:px-4 md:px-8">
         <h1
           aria-label="Saiimonn — Simon Gabriel Gementiza, web developer"
-          className="flex font-bold uppercase leading-[0.8] tracking-tighter whitespace-nowrap text-[min(19vw,30svh)] -ml-[0.04em]"
+          className="flex justify-center font-bold uppercase leading-[0.8] tracking-tighter whitespace-nowrap text-[min(18.2vw,30svh)] lg:text-[min(18.8vw,30svh)] -ml-[0.04em]"
         >
           {NAME.split("").map((c, i) => (
             <span key={i} aria-hidden="true" className="intro-char inline-block" style={{ "--i": i } as CSSProperties}>

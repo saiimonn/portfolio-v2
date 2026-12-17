@@ -32,7 +32,7 @@ const projectsJsonLd = {
         name: p.name,
         description: p.shortDesc,
         url: p.siteLink ?? p.repoLink,
-        image: `${SITE_URL}${p.img[0]}`,
+        image: `${SITE_URL}${p.img[0].src}`,
         dateCreated: p.year,
         creator: { "@id": PERSON_ID },
         keywords: p.stack.join(", "),

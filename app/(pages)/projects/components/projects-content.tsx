@@ -5,7 +5,7 @@ import SiteFooter from "@/app/components/site/site-footer";
 // Same shell as the landing: one screen on desktop, index left, preview right
 export default function ProjectPage() {
   return (
-    <div className="min-h-svh lg:h-svh overflow-hidden flex flex-col text-foreground">
+    <div className="min-h-svh overflow-x-clip flex flex-col text-foreground">
       <SiteHeader />
       <ProjectIndex
         pitch

@@ -2,6 +2,7 @@
 // facts come from each project's git history and docs, without contribution stats
 export type CaseStudy = {
   period: string;
+  contribution: string;
   release?: string;
   problem: string[];
   features: string[];
@@ -9,6 +10,7 @@ export type CaseStudy = {
 
 export const caseStudies: Record<string, CaseStudy> = {
   "study-hub": {
+    contribution: "A classmate and I combined our IAS notes and graph theory app into one study tool. We expanded it across our CS courses so classmates could practice on their phones and play live quiz battles in groups of up to 30.",
     period: "Sep 2026 to now",
     release: "1.13.0",
     problem: [
@@ -26,6 +28,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   chronos: {
+    contribution: "I added room restrictions to the scheduler and a searchable subject filter to the faculty coverage chart. The scheduler flags a class assigned to an invalid room, even when the department used that room in the past.",
     period: "Aug 2026 to now",
     problem: [
       "DCISM builds its class schedules by hand, from spreadsheets and from what the scheduling officer remembers: which professor always takes Tuesday and Thursday mornings, which room is kept free for thesis defenses. None of it is written down, and a missed detail means a double-booked room or teacher.",
@@ -42,6 +45,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   nook: {
+    contribution: "I worked on the Flutter app and the portal where café owners update their hours and menus. On mobile, I built floating map controls and a tab bar that follows your thumb as you slide between views.",
     period: "Feb 2026 to now",
     release: "1.1.3",
     problem: [
@@ -58,6 +62,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   "val-residences": {
+    contribution: "I built the tenant dashboard and worked on the rent collection filters. I also revised how the system calculates monthly rent and payments so landlords can compare what tenants owe with what they’ve paid.",
     period: "Jun to Jul 2025",
     problem: [
       "Running rental units means tracking listings, applications, leases, rent, and repairs. Val Residences puts the whole rental cycle in one system, from the first listing to the last bill.",
